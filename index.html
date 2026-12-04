@@ -1,102 +1,733 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070b16">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="NEXORA">
+<meta name="description" content="NEXORA – Advanced Personal Intelligence">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="description" content="NEXORA – dein persönliches KI-Kontrollzentrum">
 <link rel="manifest" href="manifest.webmanifest">
-<title>NEXORA — Personal AI</title>
+<title>NEXORA — Project Omnisystem</title>
+
 <style>
-:root{--bg:#070b16;--panel:#101a2d;--panel2:#14213a;--line:#243653;--text:#eef5ff;--muted:#91a5c4;--blue:#58b7ff;--cyan:#68f0e2;--purple:#9b8cff;--good:#5be0ae;--shadow:0 18px 50px #0007}
-*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at 75% -10%,#173b66 0,transparent 36%),radial-gradient(ellipse at 0% 40%,#18204466 0,transparent 35%),var(--bg);min-height:100vh}
-button,input{font:inherit}button{cursor:pointer;color:inherit}.shell{max-width:1180px;margin:auto;padding:20px 22px 110px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#3b9cff,#5d4de5);display:grid;place-items:center;box-shadow:0 0 30px #4c9dff55;font-size:23px}.brand h1{font-size:20px;letter-spacing:.18em;margin:0;font-weight:850}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.22em}.status{border:1px solid #285b58;background:#0d292b;color:#8ef3d8;border-radius:30px;padding:7px 11px;font-size:11px;letter-spacing:.08em}.hero{position:relative;overflow:hidden;padding:28px;border:1px solid #34517a;border-radius:26px;background:linear-gradient(120deg,#132745ee,#11182cee 65%,#241c4bee);box-shadow:var(--shadow);margin-bottom:20px}.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #65baff2c;border-radius:50%;right:-65px;top:-105px;box-shadow:0 0 0 25px #65baff0a,0 0 0 55px #65baff08}.eyebrow{font-size:11px;color:#8ecaff;letter-spacing:.2em;text-transform:uppercase}.hero h2{font-size:clamp(28px,5vw,46px);line-height:1.05;max-width:600px;margin:12px 0}.gradient{background:linear-gradient(90deg,#fff,#79caff 60%,#a89aff);background-clip:text;color:transparent}.hero p{color:#b4c6df;max-width:550px;margin:12px 0 20px}.primary,.secondary,.iconbtn{border:0;border-radius:13px;padding:12px 16px;font-weight:700}.primary{background:linear-gradient(100deg,#399dff,#7665ff);box-shadow:0 8px 24px #4d86ff44}.secondary{background:#1b2b46;border:1px solid #314765}.iconbtn{background:#15243b;border:1px solid var(--line);padding:10px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 24px}.stat,.card{background:linear-gradient(145deg,#111d32ed,#0d1628ed);border:1px solid var(--line);border-radius:19px;padding:17px}.stat span{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:27px;margin-top:5px}.stat em{font-style:normal;color:var(--blue);font-size:12px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px}.sectionhead h3{margin:0;font-size:18px}.sectionhead span{font-size:12px;color:var(--muted)}.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.card h3{margin:0 0 13px;font-size:16px}.tasklist{display:grid;gap:9px}.task{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid #233653;border-radius:13px;background:#0c1628}.task input{accent-color:#58b7ff;width:17px;height:17px}.task.done label{text-decoration:line-through;color:#7185a4}.task label{flex:1}.del{border:0;background:transparent;color:#8398b8;font-size:18px}.addrow{display:flex;gap:8px;margin-top:12px}.addrow input,.chatinput{min-width:0;flex:1;background:#0a1425;border:1px solid #2b3d5a;color:var(--text);border-radius:12px;padding:12px;outline:none}.addrow input:focus,.chatinput:focus{border-color:var(--blue)}.appgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.app{display:flex;align-items:center;gap:11px;background:#0c1729;border:1px solid #263a59;border-radius:14px;padding:12px}.appico{width:38px;height:38px;border-radius:12px;background:#1a3150;display:grid;place-items:center;font-size:18px}.appinfo{flex:1;min-width:0}.appinfo b{display:block;font-size:13px}.appinfo small{color:var(--muted);font-size:11px}.connect{font-size:11px;color:#8bbfff;background:#172b49;border:1px solid #34577f;border-radius:20px;padding:6px 9px}.connect.connected{color:#8ef3d8;border-color:#285b58;background:#0d292b}.chatbox{height:215px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px 0 12px}.bubble{max-width:88%;padding:11px 13px;border-radius:15px;background:#192a45;color:#dceaff;font-size:13px}.bubble.user{align-self:flex-end;background:linear-gradient(120deg,#286db1,#5549a5)}.chatrow{display:flex;gap:8px}.chatrow button{width:48px}.nav{position:fixed;bottom:0;left:0;right:0;z-index:5;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#080e1beF;backdrop-filter:blur(18px);border-top:1px solid #253650;display:flex;justify-content:center;gap:7px}.nav button{flex:1;max-width:180px;background:transparent;border:0;border-radius:12px;color:#8296b4;padding:9px 5px;font-size:11px}.nav button.active{background:#172b48;color:#9bd2ff}.nav b{display:block;font-size:18px;font-weight:500}.note{font-size:11px;color:#8296b4;line-height:1.5;margin-top:13px}.toast{position:fixed;top:15px;left:50%;transform:translateX(-50%);background:#17334b;border:1px solid #4b83a8;padding:10px 15px;border-radius:12px;display:none;z-index:10;font-size:13px}.panel{display:none}.panel.active{display:block}
-@media(max-width:720px){.shell{padding:15px 14px 105px}.hero{padding:22px 19px}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:13px}.stat strong{font-size:24px}.grid{grid-template-columns:1fr}.appgrid{grid-template-columns:1fr}.top{margin-bottom:17px}.status{font-size:10px}.nav button{font-size:10px}.nav b{font-size:17px}}
+:root{
+ --bg:#070b16;--panel:#101a2d;--panel2:#14213a;
+ --line:#263b5b;--text:#eef5ff;--muted:#91a5c4;
+ --blue:#58b7ff;--cyan:#68f0e2;--purple:#9b8cff;
+ --good:#5be0ae;--warning:#ffc66d;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;color:var(--text);
+ font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;
+ background:
+ radial-gradient(ellipse at 75% -10%,#173b66 0,transparent 36%),
+ radial-gradient(ellipse at 0% 40%,#18204466 0,transparent 35%),
+ var(--bg);
+ min-height:100vh;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer;color:inherit}
+.shell{max-width:1250px;margin:auto;padding:20px 20px 110px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+ width:46px;height:46px;border-radius:15px;
+ display:grid;place-items:center;font-size:25px;
+ background:linear-gradient(145deg,#3b9cff,#5d4de5);
+ box-shadow:0 0 30px #4c9dff55;
+}
+.brand h1{font-size:20px;letter-spacing:.2em;margin:0}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.2em}
+.status{
+ border:1px solid #285b58;background:#0d292b;color:#8ef3d8;
+ border-radius:30px;padding:7px 11px;font-size:11px;
+}
+.hero{
+ position:relative;overflow:hidden;padding:28px;
+ border:1px solid #34517a;border-radius:25px;
+ background:linear-gradient(120deg,#132745ee,#11182cee 65%,#241c4bee);
+ margin-bottom:18px;
+}
+.hero:after{
+ content:"";position:absolute;width:240px;height:240px;
+ border:1px solid #65baff2c;border-radius:50%;
+ right:-65px;top:-105px;pointer-events:none;
+ box-shadow:0 0 0 25px #65baff0a,0 0 0 55px #65baff08;
+}
+.eyebrow{font-size:11px;color:#8ecaff;letter-spacing:.2em}
+.hero h2{font-size:clamp(28px,5vw,45px);line-height:1.08;margin:12px 0}
+.gradient{
+ background:linear-gradient(90deg,#fff,#79caff 60%,#a89aff);
+ background-clip:text;color:transparent;
+}
+.hero p{color:#b4c6df;max-width:600px}
+.primary,.secondary,.danger{
+ border:0;border-radius:12px;padding:11px 15px;font-weight:700;
+}
+.primary{background:linear-gradient(100deg,#399dff,#7665ff)}
+.secondary{background:#1b2b46;border:1px solid #314765}
+.danger{background:#45202d;border:1px solid #74374c}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 25px}
+.stat,.card{
+ background:linear-gradient(145deg,#111d32ed,#0d1628ed);
+ border:1px solid var(--line);border-radius:18px;padding:17px;
+}
+.stat span{color:var(--muted);font-size:12px}
+.stat strong{display:block;font-size:27px;margin-top:5px}
+.stat em{font-style:normal;color:var(--blue);font-size:12px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:22px 0 12px}
+.sectionhead h3{margin:0;font-size:17px}
+.sectionhead span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+.card h3{margin:0 0 13px;font-size:16px}
+.note{font-size:11px;color:#8296b4;line-height:1.6;margin-top:12px}
+.panel{display:none}
+.panel.active{display:block}
+.tasklist{display:grid;gap:9px}
+.task{
+ display:flex;align-items:center;gap:10px;padding:11px;
+ border:1px solid #233653;border-radius:12px;background:#0c1628;
+}
+.task input{accent-color:var(--blue);width:17px;height:17px}
+.task label{flex:1;overflow-wrap:anywhere}
+.task.done label{text-decoration:line-through;color:#7185a4}
+.del{border:0;background:transparent;color:#91a5c4;font-size:20px}
+.addrow,.chatrow{display:flex;gap:8px;margin-top:12px}
+.addrow input,.chatinput,.memoryinput{
+ min-width:0;width:100%;background:#0a1425;border:1px solid #2b3d5a;
+ color:var(--text);border-radius:12px;padding:12px;outline:none;
+}
+.addrow input:focus,.chatinput:focus,.memoryinput:focus{border-color:var(--blue)}
+.appgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.app{
+ display:flex;align-items:center;gap:11px;padding:12px;
+ background:#0c1729;border:1px solid #263a59;border-radius:13px;
+}
+.appico{
+ width:38px;height:38px;border-radius:12px;background:#1a3150;
+ display:grid;place-items:center;font-size:18px;flex-shrink:0;
+}
+.appinfo{flex:1;min-width:0}
+.appinfo b{display:block;font-size:13px}
+.appinfo small{color:var(--muted);font-size:11px}
+.tag{
+ font-size:10px;color:#9bd2ff;background:#172b49;
+ border:1px solid #34577f;border-radius:20px;padding:5px 8px;
+ white-space:nowrap;
+}
+.tag.good{color:#8ef3d8;border-color:#285b58;background:#0d292b}
+.tag.warning{color:#ffd18a;border-color:#69512d;background:#302512}
+.chatbox{
+ min-height:190px;max-height:350px;overflow:auto;
+ display:flex;flex-direction:column;gap:10px;padding:4px 0 12px;
+}
+.bubble{
+ max-width:90%;padding:11px 13px;border-radius:14px;
+ background:#192a45;color:#dceaff;font-size:13px;overflow-wrap:anywhere;
+}
+.bubble.user{align-self:flex-end;background:linear-gradient(120deg,#286db1,#5549a5)}
+.chatrow button{width:50px}
+.memoryitem,.activityitem{
+ padding:11px;border:1px solid #263a59;border-radius:12px;
+ background:#0c1729;margin-bottom:8px;font-size:13px;
+ overflow-wrap:anywhere;
+}
+.memoryitem small,.activityitem small{display:block;color:var(--muted);font-size:10px}
+.modulegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.module{
+ padding:14px;border:1px solid #263a59;border-radius:13px;
+ background:#0c1729;
+}
+.module b{display:block;font-size:13px}
+.module small{color:var(--muted);font-size:11px}
+.corecircle{
+ width:130px;height:130px;border-radius:50%;margin:12px auto 20px;
+ border:1px solid #4dafff88;
+ display:grid;place-items:center;
+ box-shadow:0 0 30px #319fff33,inset 0 0 30px #319fff22;
+ background:radial-gradient(circle,#173c60,#0b1427 70%);
+ text-align:center;
+}
+.corecircle strong{font-size:20px;letter-spacing:.12em;color:#a6ddff}
+.corecircle small{display:block;font-size:9px;color:var(--cyan);letter-spacing:.15em}
+.settingrow{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;padding:12px 0;border-bottom:1px solid #263a59;
+}
+.settingrow:last-child{border:0}
+.settingrow small{display:block;color:var(--muted);font-size:11px}
+.toggle{accent-color:var(--blue);width:19px;height:19px}
+.nav{
+ position:fixed;bottom:0;left:0;right:0;z-index:5;
+ padding:9px 8px calc(9px + env(safe-area-inset-bottom));
+ background:#080e1bef;backdrop-filter:blur(18px);
+ border-top:1px solid #253650;
+ display:flex;justify-content:flex-start;gap:5px;overflow-x:auto;
+}
+.nav button{
+ flex:0 0 72px;background:transparent;border:0;border-radius:11px;
+ color:#8296b4;padding:7px 3px;font-size:10px;
+}
+.nav button.active{background:#172b48;color:#9bd2ff}
+.nav b{display:block;font-size:18px;font-weight:500}
+.toast{
+ position:fixed;top:15px;left:50%;transform:translateX(-50%);
+ background:#17334b;border:1px solid #4b83a8;padding:10px 15px;
+ border-radius:12px;display:none;z-index:10;font-size:13px;
+ max-width:90%;text-align:center;
+}
+textarea{resize:vertical;min-height:80px}
+@media(max-width:720px){
+ .shell{padding:14px 13px 105px}
+ .hero{padding:21px 18px}
+ .stats{grid-template-columns:repeat(2,1fr);gap:9px}
+ .stat{padding:13px}
+ .stat strong{font-size:24px}
+ .grid{grid-template-columns:1fr}
+ .appgrid,.modulegrid{grid-template-columns:1fr}
+ .top{margin-bottom:17px}
+ .status{font-size:9px}
+}
 </style>
 </head>
+
 <body>
 <div class="toast" id="toast"></div>
+
 <main class="shell">
+
 <header class="top">
- <div class="brand"><div class="logo">✧</div><div><h1>NEXORA</h1><small>PERSONAL AI SYSTEM</small></div></div>
- <div class="status">● CORE INTERFACE</div>
+ <div class="brand">
+  <div class="logo">✧</div>
+  <div>
+   <h1>NEXORA</h1>
+   <small>ADVANCED PERSONAL INTELLIGENCE</small>
+  </div>
+ </div>
+ <div class="status" id="systemStatus">● CORE ONLINE</div>
 </header>
+
 <section class="hero">
- <div class="eyebrow">YOUR DIGITAL COMMAND CENTER</div>
- <h2>Dein Alltag.<br><span class="gradient">Ein intelligentes System.</span></h2>
- <p>Ein Ort für deine Gedanken, Aufgaben und digitalen Workflows. NEXORA wächst Schritt für Schritt mit dir.</p>
- <button class="primary" onclick="showPanel('assistant')">✧ Mit NEXORA starten</button>
+ <div class="eyebrow">PROJECT OMNISYSTEM</div>
+ <h2>DESIGN THE <span class="gradient">NEXT ERA.</span></h2>
+ <p>Dein persönliches Kontrollzentrum für Wissen, Aufgaben, Projekte und digitale Systeme.</p>
+ <button class="primary" onclick="showPanel('assistant')">✧ NEXORA öffnen</button>
 </section>
+
 <section class="stats">
- <div class="stat"><span>Offene Aufgaben</span><strong id="openCount">0</strong><em>Dein Fokus</em></div>
- <div class="stat"><span>Erledigt</span><strong id="doneCount">0</strong><em>Heute geschafft</em></div>
- <div class="stat"><span>Verknüpfungen</span><strong id="linkCount">0</strong><em>Konten verbunden</em></div>
- <div class="stat"><span>Automationen</span><strong>03</strong><em>Ideen bereit</em></div>
+ <div class="stat"><span>Offene Aufgaben</span><strong id="openCount">0</strong><em>Mission Control</em></div>
+ <div class="stat"><span>Erledigt</span><strong id="doneCount">0</strong><em>Abgeschlossen</em></div>
+ <div class="stat"><span>Memory-Einträge</span><strong id="memoryCount">0</strong><em>Lokales Gedächtnis</em></div>
+ <div class="stat"><span>Aktive Module</span><strong id="moduleCount">0</strong><em>CORE-Übersicht</em></div>
 </section>
+
+<!-- HOME -->
 <section id="home" class="panel active">
  <div class="grid">
-  <div class="card"><div class="sectionhead"><h3>✦ Deine Aufgaben</h3><span>LOKAL GESPEICHERT</span></div>
+  <div class="card">
+   <div class="sectionhead">
+    <h3>✦ Mission Control</h3>
+    <span>AUFGABEN</span>
+   </div>
    <div id="taskList" class="tasklist"></div>
-   <div class="addrow"><input id="taskInput" placeholder="Neue Aufgabe hinzufügen…"><button class="primary" onclick="addTask()">+</button></div>
+   <div class="addrow">
+    <input id="taskInput" placeholder="Neue Aufgabe hinzufügen…">
+    <button class="primary" onclick="addTask()">+</button>
+   </div>
   </div>
-  <div class="card"><h3>◷ Tagesfokus</h3><p style="color:var(--muted);font-size:13px">Ein klarer Kopf beginnt mit einem kleinen nächsten Schritt.</p><div style="padding:15px;border-radius:14px;background:#12243e;border:1px solid #2b4668"><div class="eyebrow">NEXORA IMPULS</div><p style="margin:7px 0 0">Wähle heute eine Sache, die dein Projekt wirklich voranbringt.</p></div><p class="note">Deine Aufgaben bleiben in diesem Browser auf diesem Gerät gespeichert.</p></div>
+
+  <div class="card">
+   <h3>◉ NEXORA CORE</h3>
+   <div class="corecircle">
+    <div><strong id="coreState">STANDBY</strong><small>CORE STATUS</small></div>
+   </div>
+   <p class="note">Zentrale Steuerung und Modulverwaltung. Der CORE läuft lokal in deinem Browser.</p>
+   <button class="secondary" onclick="showPanel('core')">CORE öffnen</button>
+  </div>
  </div>
- <div class="sectionhead"><h3>Deine digitalen Verbindungen</h3><span>VERWALTEN →</span></div>
- <div class="card"><div class="appgrid" id="appsHome"></div><p class="note">Konten werden nicht heimlich oder automatisch verknüpft. Eine echte Verbindung benötigt eine sichere Anmeldung beim jeweiligen Anbieter und deine ausdrückliche Zustimmung.</p></div>
+
+ <div class="sectionhead"><h3>Systemmodule</h3><span>ÜBERSICHT</span></div>
+ <div class="modulegrid" id="homeModules"></div>
 </section>
+
+<!-- ASSISTANT -->
 <section id="assistant" class="panel">
- <div class="sectionhead"><h3>✧ NEXORA Assistant</h3><span>INTERFACE DEMO</span></div>
- <div class="card"><div class="chatbox" id="chat"><div class="bubble">Hey! Ich bin NEXORA. Ich kann dir hier im Prototyp beim Strukturieren deiner nächsten Schritte helfen.</div></div><div class="chatrow"><input id="chatInput" class="chatinput" placeholder="Schreib deine Nachricht…"><button class="primary" onclick="sendChat()">➤</button></div><p class="note">Dies ist noch kein angebundenes Sprachmodell. Chat-Nachrichten werden nicht an einen KI-Dienst gesendet.</p></div>
+ <div class="sectionhead">
+  <h3>✧ NEXORA Assistant</h3>
+  <span>KI-INTERFACE</span>
+ </div>
+ <div class="card">
+  <div class="chatbox" id="chat">
+   <div class="bubble">Guten Tag. NEXORA CORE ist bereit. Ich kann dir helfen, Aufgaben und Informationen lokal zu organisieren. Eine echte KI-Verbindung ist noch nicht eingerichtet.</div>
+  </div>
+  <div class="chatrow">
+   <input id="chatInput" class="chatinput" placeholder="Deine Nachricht an NEXORA…">
+   <button class="primary" onclick="sendChat()">➤</button>
+  </div>
+  <p class="note">Derzeit ist noch kein KI-Modell angeschlossen. Nachrichten werden nicht an einen KI-Anbieter übertragen.</p>
+ </div>
 </section>
+
+<!-- CORE -->
+<section id="core" class="panel">
+ <div class="sectionhead"><h3>◉ CORE CONTROL</h3><span>ZENTRALE STEUERUNG</span></div>
+ <div class="card">
+  <div class="corecircle">
+   <div><strong id="coreState2">STANDBY</strong><small>NEXORA CORE</small></div>
+  </div>
+  <div class="settingrow"><div><b>Version</b><small id="coreVersion">–</small></div><span class="tag good">Geladen</span></div>
+  <div class="settingrow"><div><b>Persönlichkeit</b><small>Ruhig · analytisch · professionell</small></div><span class="tag">JARVIS-Stil</span></div>
+  <div class="settingrow"><div><b>Lokales Gedächtnis</b><small id="coreMemory">0 Einträge</small></div><span class="tag good">Lokal</span></div>
+  <div class="settingrow"><div><b>KI-Engine</b><small>Keine Verbindung eingerichtet</small></div><span class="tag warning">Geplant</span></div>
+  <p class="note">Die Statusanzeige beschreibt den lokalen Prototyp. Sie bedeutet nicht, dass externe Dienste oder Geräte verbunden sind.</p>
+ </div>
+</section>
+
+<!-- MEMORY -->
+<section id="memory" class="panel">
+ <div class="sectionhead"><h3>◈ NEXORA MEMORY</h3><span>LOKALES GEDÄCHTNIS</span></div>
+ <div class="card">
+  <h3>Neuen Gedächtniseintrag speichern</h3>
+  <input id="memoryCategory" class="memoryinput" placeholder="Kategorie, z. B. Projekt">
+  <textarea id="memoryText" class="memoryinput" placeholder="Was soll NEXORA speichern?"></textarea>
+  <button class="primary" onclick="saveMemory()">Speichern</button>
+  <p class="note">Einträge werden lokal auf diesem Gerät im Browser gespeichert. Sie werden noch nicht zwischen Geräten synchronisiert.</p>
+ </div>
+ <div class="sectionhead"><h3>Gespeicherte Einträge</h3><span id="memoryTotal">0 EINTRÄGE</span></div>
+ <div class="card" id="memoryList"></div>
+ <button class="danger" onclick="clearMemory()">Lokales Memory löschen</button>
+</section>
+
+<!-- MODULES -->
+<section id="modules" class="panel">
+ <div class="sectionhead"><h3>Alle NEXORA-Module</h3><span>PROJECT OMNISYSTEM</span></div>
+ <div class="card">
+  <div class="modulegrid" id="allModules"></div>
+ </div>
+</section>
+
+<!-- CONNECT -->
 <section id="connections" class="panel">
- <div class="sectionhead"><h3>Apps & Konten</h3><span>SICHERE VERBINDUNGEN</span></div>
- <div class="card"><div class="appgrid" id="appsAll"></div><p class="note">Die Schaltflächen sind aktuell Demo-Schalter und verbinden keine echten Konten. Für echte Integrationen bauen wir OAuth-Anmeldung und die offiziellen Schnittstellen der Anbieter ein. Passwörter niemals hier eingeben.</p></div>
+ <div class="sectionhead"><h3>CONNECT</h3><span>GERÄTE & DIENSTE</span></div>
+ <div class="card">
+  <div class="modulegrid">
+   <div class="module"><b>📱 iPhone</b><small>Web-App verfügbar · keine Systemsteuerung verbunden</small></div>
+   <div class="module"><b>⌚ Apple Watch</b><small>Integration noch nicht eingerichtet</small></div>
+   <div class="module"><b>💻 Windows PC</b><small>Web-App verfügbar · keine PC-Steuerung verbunden</small></div>
+   <div class="module"><b>🥽 Smart Glasses</b><small>Unterstützung abhängig vom Gerätemodell</small></div>
+  </div>
+  <p class="note">Es bestehen aktuell keine echten Kontoverbindungen. Spätere Integrationen verwenden offizielle Schnittstellen und deine Zustimmung.</p>
+ </div>
 </section>
+
+<!-- EXECUTIVE -->
+<section id="executive" class="panel">
+ <div class="sectionhead"><h3>EXECUTIVE ASSISTANT</h3><span>MAIL · CALENDAR · REPORTS</span></div>
+ <div class="card">
+  <div class="modulegrid">
+   <div class="module"><b>✉ Mail Control</b><small>Geplant: E-Mail-Übersicht und begrenzte Standardantworten nach Freigabe.</small></div>
+   <div class="module"><b>▦ Calendar Control</b><small>Geplant: Termine erkennen, erstellen und Konflikte prüfen.</small></div>
+   <div class="module"><b>◷ Executive Report</b><small>Geplant: Tagesübersicht und wichtige Fristen.</small></div>
+   <div class="module"><b>🔔 Notifications</b><small>Geplant: wichtige Meldungen und täglicher Bericht.</small></div>
+  </div>
+  <p class="note">Noch keine E-Mail- oder Kalenderkonten verbunden. Es werden keine Nachrichten versendet und keine Termine angelegt.</p>
+ </div>
+</section>
+
+<!-- AUTOMATION -->
 <section id="automations" class="panel">
- <div class="sectionhead"><h3>Automationen</h3><span>DEIN WORKFLOW</span></div>
- <div class="card" id="autoList"></div>
- <p class="note">Die Regeln zeigen die geplanten Funktionen. Sie laufen noch nicht im Hintergrund.</p>
+ <div class="sectionhead"><h3>AUTOMATION CENTER</h3><span>WORKFLOWS</span></div>
+ <div class="card">
+  <div class="module">
+   <b>Morgen-Briefing</b>
+   <small>Termine, Aufgaben und wichtige Informationen zusammenfassen.</small>
+   <span class="tag warning">Geplant</span>
+  </div>
+  <br>
+  <div class="module">
+   <b>Inbox-Überblick</b>
+   <small>Wichtige E-Mails und mögliche Fristen sortieren.</small>
+   <span class="tag warning">Geplant</span>
+  </div>
+  <br>
+  <div class="module">
+   <b>Wochen-Check-in</b>
+   <small>Offene Projekte und Aufgaben überprüfen.</small>
+   <span class="tag warning">Geplant</span>
+  </div>
+  <p class="note">Diese Abläufe sind derzeit nur geplant und laufen nicht im Hintergrund.</p>
+ </div>
 </section>
+
+<!-- SECURITY -->
+<section id="security" class="panel">
+ <div class="sectionhead"><h3>SECURITY CENTER</h3><span>BERECHTIGUNGEN</span></div>
+ <div class="card">
+  <h3>Lokale Berechtigungsübersicht</h3>
+  <div id="permissionList"></div>
+  <p class="note">Diese Schalter dokumentieren nur die interne NEXORA-Freigabe. Sie erteilen keine tatsächlichen iPhone-, Windows-, Konto- oder Bankberechtigungen.</p>
+ </div>
+ <div class="sectionhead"><h3>Aktivitätsprotokoll</h3><span>LETZTE AKTIONEN</span></div>
+ <div class="card" id="activityList"></div>
+</section>
+
+<!-- SETTINGS -->
 <section id="settings" class="panel">
- <div class="sectionhead"><h3>System & Datenschutz</h3><span>CONTROL CENTER</span></div>
- <div class="card"><h3>Deine Daten</h3><p style="color:var(--muted);font-size:13px">Aufgaben und Demo-Verbindungen werden lokal in deinem Browser gespeichert.</p><button class="secondary" onclick="resetData()">Lokale Demo-Daten zurücksetzen</button><p class="note">Diese erste Version hat kein Benutzerkonto, keinen Cloud-Speicher und keinen Zugriff auf andere Apps deines Handys.</p></div>
+ <div class="sectionhead"><h3>SETUP & DATENSCHUTZ</h3><span>SYSTEM CONTROL</span></div>
+ <div class="card">
+  <h3>Lokale Daten</h3>
+  <p class="note">Aufgaben, Memory und Aktivitätsprotokoll liegen in diesem Browser auf diesem Gerät.</p>
+  <button class="danger" onclick="resetData()">Lokale NEXORA-Daten zurücksetzen</button>
+  <p class="note">Diese Aktion löscht die lokalen Aufgaben, Memory-Einträge und das Aktivitätsprotokoll. Sie kann nicht rückgängig gemacht werden.</p>
+ </div>
 </section>
+
 </main>
+
 <nav class="nav">
  <button class="active" data-panel="home" onclick="showPanel('home')"><b>⌂</b>Home</button>
  <button data-panel="assistant" onclick="showPanel('assistant')"><b>✧</b>KI</button>
- <button data-panel="connections" onclick="showPanel('connections')"><b>▦</b>Apps</button>
+ <button data-panel="core" onclick="showPanel('core')"><b>◉</b>CORE</button>
+ <button data-panel="memory" onclick="showPanel('memory')"><b>◈</b>Memory</button>
+ <button data-panel="modules" onclick="showPanel('modules')"><b>▦</b>Module</button>
+ <button data-panel="connections" onclick="showPanel('connections')"><b>⌘</b>Connect</button>
+ <button data-panel="executive" onclick="showPanel('executive')"><b>▤</b>Executive</button>
  <button data-panel="automations" onclick="showPanel('automations')"><b>⤳</b>Flows</button>
+ <button data-panel="security" onclick="showPanel('security')"><b>⛨</b>Security</button>
  <button data-panel="settings" onclick="showPanel('settings')"><b>⚙</b>Setup</button>
 </nav>
+
+<script src="./nexora-core.js"></script>
+
 <script>
-const appData=[["Google Kalender","Termine & Planung","▦"],["Gmail","E-Mail-Organisation","✉"],["Google Drive","Dateien & Dokumente","☁"],["Outlook","Mail & Kalender","✉"],["Instagram","Social Workflows","◎"],["WhatsApp","Nachrichten-Workflows","◉"]];
-const defaults=[{id:1,text:"NEXORA-Projekt planen",done:false},{id:2,text:"Eine wichtige Schulaufgabe erledigen",done:false},{id:3,text:"Morgen vorbereiten",done:true}];
-let tasks=JSON.parse(localStorage.getItem("nx_tasks")||"null")||defaults;
-let links=JSON.parse(localStorage.getItem("nx_links")||"{}");
-function save(){localStorage.setItem("nx_tasks",JSON.stringify(tasks));localStorage.setItem("nx_links",JSON.stringify(links));render()}
-function render(){
- document.getElementById("taskList").innerHTML=tasks.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})"><label>${escapeHtml(t.text)}</label><button class="del" onclick="deleteTask(${t.id})" aria-label="Löschen">×</button></div>`).join("")||'<p class="note">Noch keine Aufgaben. Füge deine erste hinzu.</p>';
- document.getElementById("openCount").textContent=tasks.filter(t=>!t.done).length;document.getElementById("doneCount").textContent=tasks.filter(t=>t.done).length;document.getElementById("linkCount").textContent=Object.values(links).filter(Boolean).length;
- const cards=appData.map(([n,d,i])=>`<div class="app"><div class="appico">${i}</div><div class="appinfo"><b>${n}</b><small>${d}</small></div><button class="connect ${links[n]?'connected':''}" onclick="toggleLink('${n}')">${links[n]?'Demo aktiv':'Verbinden'}</button></div>`).join("");
- document.getElementById("appsHome").innerHTML=cards;document.getElementById("appsAll").innerHTML=cards;
- document.getElementById("autoList").innerHTML=[["Morgen-Briefing","Deine Termine und Aufgaben zusammenfassen."],["Inbox-Überblick","Wichtige E-Mails sortiert anzeigen."],["Wochen-Check-in","Offene Aufgaben und Projekte überblicken."]].map((a,i)=>`<div class="app" style="margin-bottom:9px"><div class="appico">✧</div><div class="appinfo"><b>${a[0]}</b><small>${a[1]}</small></div><span class="connect">Geplant</span></div>`).join("");
+"use strict";
+
+/* NEXORA CORE VERBINDUNG */
+if (!window.NEXORA) {
+ document.getElementById("systemStatus").textContent = "● CORE NICHT GELADEN";
 }
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function addTask(){let x=document.getElementById("taskInput"),v=x.value.trim();if(!v)return;tasks.unshift({id:Date.now(),text:v,done:false});x.value="";save()}
-function toggleTask(id){tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);save()}
-function deleteTask(id){tasks=tasks.filter(t=>t.id!==id);save()}
-function toggleLink(n){links[n]=!links[n];save();toast(links[n]?"Demo-Verbindung markiert. Noch kein echtes Konto verbunden.":"Demo-Verbindung deaktiviert.")}
-function showPanel(id){document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.panel===id));window.scrollTo({top:0,behavior:"smooth"})}
-function sendChat(){let i=document.getElementById("chatInput"),v=i.value.trim();if(!v)return;let c=document.getElementById("chat");c.innerHTML+=`<div class="bubble user">${escapeHtml(v)}</div><div class="bubble">Ich habe deine Nachricht im Prototyp erhalten. Sobald wir das lokale KI-Modell anschließen, kann ich darauf intelligent antworten. Für jetzt können wir daraus eine Aufgabe machen.</div>`;i.value="";c.scrollTop=c.scrollHeight}
-function resetData(){if(confirm("Alle lokalen NEXORA-Demo-Daten auf diesem Gerät zurücksetzen?")){localStorage.removeItem("nx_tasks");localStorage.removeItem("nx_links");tasks=defaults;links={};save();toast("Demo-Daten zurückgesetzt.")}}
-function toast(s){let t=document.getElementById("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2600)}
-document.getElementById("taskInput").addEventListener("keydown",e=>{if(e.key==="Enter")addTask()});document.getElementById("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat()});
-render();
-if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+
+/* AUFGABEN */
+const TASK_KEY = "nx_tasks_v2";
+const defaults = [
+ {id:1,text:"NEXORA-Projekt weiterentwickeln",done:false},
+ {id:2,text:"CORE testen",done:false},
+ {id:3,text:"Nächste Schritte planen",done:true}
+];
+
+let tasks;
+try {
+ tasks = JSON.parse(localStorage.getItem(TASK_KEY) || "null") || defaults;
+} catch {
+ tasks = defaults;
+}
+
+function escapeHtml(value) {
+ return String(value).replace(/[&<>"']/g, char => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[char]));
+}
+
+function saveTasks() {
+ localStorage.setItem(TASK_KEY, JSON.stringify(tasks));
+ renderTasks();
+}
+
+function renderTasks() {
+ const list = document.getElementById("taskList");
+ list.innerHTML = tasks.map(task => `
+  <div class="task ${task.done ? "done" : ""}">
+   <input type="checkbox" ${task.done ? "checked" : ""}
+    onchange="toggleTask(${task.id})">
+   <label>${escapeHtml(task.text)}</label>
+   <button class="del" onclick="deleteTask(${task.id})" aria-label="Löschen">×</button>
+  </div>
+ `).join("") || '<p class="note">Noch keine Aufgaben vorhanden.</p>';
+
+ document.getElementById("openCount").textContent =
+  tasks.filter(task => !task.done).length;
+ document.getElementById("doneCount").textContent =
+  tasks.filter(task => task.done).length;
+}
+
+function addTask() {
+ const input = document.getElementById("taskInput");
+ const value = input.value.trim();
+ if (!value) return;
+
+ tasks.unshift({id:Date.now(),text:value,done:false});
+ input.value = "";
+ saveTasks();
+ if (window.NEXORA) NEXORA.getStatus();
+}
+
+function toggleTask(id) {
+ tasks = tasks.map(task =>
+  task.id === id ? {...task,done:!task.done} : task
+ );
+ saveTasks();
+}
+
+function deleteTask(id) {
+ tasks = tasks.filter(task => task.id !== id);
+ saveTasks();
+}
+
+/* MEMORY */
+function saveMemory() {
+ if (!window.NEXORA) return toast("CORE nicht verfügbar.");
+
+ const category =
+  document.getElementById("memoryCategory").value.trim() || "Allgemein";
+ const content =
+  document.getElementById("memoryText").value.trim();
+
+ if (!content) return toast("Bitte einen Eintrag eingeben.");
+
+ NEXORA.remember(category, content);
+ document.getElementById("memoryText").value = "";
+ renderMemory();
+ renderCore();
+ toast("Memory-Eintrag lokal gespeichert.");
+}
+
+function renderMemory() {
+ if (!window.NEXORA) return;
+
+ const entries = NEXORA.recall();
+ document.getElementById("memoryCount").textContent = entries.length;
+ document.getElementById("memoryTotal").textContent =
+  entries.length + " EINTRÄGE";
+
+ document.getElementById("memoryList").innerHTML =
+  entries.slice().reverse().map(entry => `
+   <div class="memoryitem">
+    <b>${escapeHtml(entry.category)}</b>
+    <p>${escapeHtml(entry.content)}</p>
+    <small>${new Date(entry.createdAt).toLocaleString("de-DE")}</small>
+   </div>
+  `).join("") || '<p class="note">Noch keine Memory-Einträge.</p>';
+}
+
+function clearMemory() {
+ if (!window.NEXORA) return;
+ if (!confirm("Alle lokalen Memory-Einträge löschen?")) return;
+ NEXORA.clearMemory();
+ renderMemory();
+ renderCore();
+ toast("Lokales Memory gelöscht.");
+}
+
+/* CORE */
+function renderCore() {
+ if (!window.NEXORA) return;
+
+ const status = NEXORA.getStatus();
+ document.getElementById("coreState").textContent = status.state;
+ document.getElementById("coreState2").textContent = status.state;
+ document.getElementById("coreVersion").textContent = status.version;
+ document.getElementById("coreMemory").textContent =
+  status.memoryEntries + " Einträge";
+ document.getElementById("memoryCount").textContent =
+  status.memoryEntries;
+
+ const active = Object.values(status.modules)
+  .filter(value => value === "active").length;
+ document.getElementById("moduleCount").textContent = active;
+}
+
+function renderModules() {
+ if (!window.NEXORA) return;
+
+ const status = NEXORA.getStatus();
+ const names = {
+  CORE:"NEXORA CORE",
+  AI_ENGINE:"AI ENGINE",
+  MEMORY:"MEMORY",
+  PERSONAL_HUB:"PERSONAL HUB",
+  MISSION_CONTROL:"MISSION CONTROL",
+  EXECUTIVE_ASSISTANT:"EXECUTIVE ASSISTANT",
+  VISION:"VISION",
+  VOICE:"VOICE",
+  AUTOMATION:"AUTOMATION",
+  CONNECT:"CONNECT",
+  KNOWLEDGE:"KNOWLEDGE",
+  SECURITY:"SECURITY CENTER"
+ };
+
+ const description = {
+  CORE:"Zentrale Steuerung und Systemzustände",
+  AI_ENGINE:"Intelligenz und KI-Modell",
+  MEMORY:"Langfristiger Kontext und Gedächtnis",
+  PERSONAL_HUB:"Persönliche Inhalte und Dokumente",
+  MISSION_CONTROL:"Aufgaben, Projekte und Ziele",
+  EXECUTIVE_ASSISTANT:"E-Mail, Kalender und Berichte",
+  VISION:"Visuelle Analyse und Kamera",
+  VOICE:"Sprachsteuerung und Gespräche",
+  AUTOMATION:"Freigegebene Abläufe",
+  CONNECT:"Geräte und externe Dienste",
+  KNOWLEDGE:"Recherche und Lernsystem",
+  SECURITY:"Berechtigungen und Protokolle"
+ };
+
+ const html = Object.entries(status.modules).map(([key,value]) => `
+  <div class="module">
+   <b>${escapeHtml(names[key] || key)}</b>
+   <small>${escapeHtml(description[key] || "")}</small>
+   <p><span class="tag ${value === "active" || value === "local" ? "good" : "warning"}">${escapeHtml(value.toUpperCase())}</span></p>
+  </div>
+ `).join("");
+
+ document.getElementById("homeModules").innerHTML = html;
+ document.getElementById("allModules").innerHTML = html;
+}
+
+/* SECURITY */
+function renderSecurity() {
+ if (!window.NEXORA) return;
+
+ const permissions = NEXORA.getStatus().permissions;
+ const labels = {
+  email:"E-Mail-Zugriff",
+  calendar:"Kalender-Zugriff",
+  camera:"Kamera",
+  microphone:"Mikrofon",
+  payments:"Zahlungsfunktionen",
+  externalActions:"Externe Aktionen"
+ };
+
+ document.getElementById("permissionList").innerHTML =
+  Object.entries(permissions).map(([key,value]) => `
+   <div class="settingrow">
+    <div><b>${escapeHtml(labels[key] || key)}</b>
+     <small>Interne NEXORA-Freigabe</small>
+    </div>
+    <input class="toggle" type="checkbox" ${value ? "checked" : ""}
+     onchange="changePermission('${key}',this.checked)">
+   </div>
+  `).join("");
+
+ const activity = NEXORA.getActivity();
+
+ document.getElementById("activityList").innerHTML =
+  activity.slice(0,20).map(item => `
+   <div class="activityitem">
+    <b>${escapeHtml(item.module)}</b> · ${escapeHtml(item.message)}
+    <small>${new Date(item.timestamp).toLocaleString("de-DE")}</small>
+   </div>
+  `).join("") || '<p class="note">Noch keine Aktivitäten.</p>';
+}
+
+function changePermission(key, enabled) {
+ NEXORA.setPermission(key, enabled);
+ renderSecurity();
+ toast("Interne Freigabe aktualisiert.");
+}
+
+/* CHAT DEMO */
+function sendChat() {
+ const input = document.getElementById("chatInput");
+ const value = input.value.trim();
+ if (!value) return;
+
+ const chat = document.getElementById("chat");
+
+ const userBubble = document.createElement("div");
+ userBubble.className = "bubble user";
+ userBubble.textContent = value;
+ chat.appendChild(userBubble);
+
+ const reply = document.createElement("div");
+ reply.className = "bubble";
+ reply.textContent =
+  "Ich habe deine Nachricht lokal im Prototyp erhalten. Meine echte KI-Engine ist noch nicht verbunden. Ich kann deine Nachricht noch nicht intelligent recherchieren oder beantworten.";
+ chat.appendChild(reply);
+
+ input.value = "";
+ chat.scrollTop = chat.scrollHeight;
+}
+
+/* NAVIGATION */
+function showPanel(id) {
+ document.querySelectorAll(".panel").forEach(panel =>
+  panel.classList.toggle("active",panel.id === id)
+ );
+
+ document.querySelectorAll(".nav button").forEach(button =>
+  button.classList.toggle("active",button.dataset.panel === id)
+ );
+
+ if (id === "memory") renderMemory();
+ if (id === "security") renderSecurity();
+ if (id === "core") renderCore();
+
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* RESET */
+function resetData() {
+ if (!confirm("Wirklich alle lokalen NEXORA-Daten zurücksetzen?")) return;
+
+ localStorage.removeItem(TASK_KEY);
+
+ if (window.NEXORA) {
+  NEXORA.clearMemory();
+  localStorage.removeItem("nexora_activity_v1");
+ }
+
+ tasks = defaults.map(task => ({...task}));
+ saveTasks();
+ renderMemory();
+ renderCore();
+ renderSecurity();
+ toast("Lokale Daten zurückgesetzt.");
+}
+
+/* HILFE */
+function toast(message) {
+ const element = document.getElementById("toast");
+ element.textContent = message;
+ element.style.display = "block";
+ setTimeout(() => element.style.display = "none",2600);
+}
+
+/* START */
+document.getElementById("taskInput").addEventListener("keydown",event => {
+ if (event.key === "Enter") addTask();
+});
+
+document.getElementById("chatInput").addEventListener("keydown",event => {
+ if (event.key === "Enter") sendChat();
+});
+
+if (window.NEXORA) {
+ renderCore();
+ renderModules();
+ renderMemory();
+ renderSecurity();
+
+ window.addEventListener("nexora:state",event => {
+  document.getElementById("coreState").textContent = event.detail.state;
+  document.getElementById("coreState2").textContent = event.detail.state;
+ });
+} else {
+ document.getElementById("systemStatus").textContent = "● CORE NICHT GELADEN";
+}
+
+renderTasks();
+
+/* OFFLINE SUPPORT */
+if ("serviceWorker" in navigator &&
+ location.protocol.startsWith("http")) {
+ navigator.serviceWorker.register("./sw.js").catch(error => {
+  console.error("Service Worker konnte nicht geladen werden:",error);
+ });
+}
 </script>
-</body></html>
+</body>
+</html>
