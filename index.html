@@ -123,14 +123,16 @@ button{cursor:pointer;color:inherit}
 .tag.good{color:#8ef3d8;border-color:#285b58;background:#0d292b}
 .tag.warning{color:#ffd18a;border-color:#69512d;background:#302512}
 .chatbox{
- min-height:190px;max-height:350px;overflow:auto;
+ min-height:190px;max-height:420px;overflow:auto;
  display:flex;flex-direction:column;gap:10px;padding:4px 0 12px;
 }
 .bubble{
  max-width:90%;padding:11px 13px;border-radius:14px;
  background:#192a45;color:#dceaff;font-size:13px;overflow-wrap:anywhere;
+ white-space:pre-wrap;
 }
 .bubble.user{align-self:flex-end;background:linear-gradient(120deg,#286db1,#5549a5)}
+.bubble.error{border:1px solid #74374c;background:#301925;color:#ffd3dc}
 .chatrow button{width:50px}
 .memoryitem,.activityitem{
  padding:11px;border:1px solid #263a59;border-radius:12px;
@@ -182,6 +184,7 @@ button{cursor:pointer;color:inherit}
  max-width:90%;text-align:center;
 }
 textarea{resize:vertical;min-height:80px}
+button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:720px){
  .shell{padding:14px 13px 105px}
  .hero{padding:21px 18px}
@@ -209,7 +212,7 @@ textarea{resize:vertical;min-height:80px}
    <small>ADVANCED PERSONAL INTELLIGENCE</small>
   </div>
  </div>
- <div class="status" id="systemStatus">● CORE ONLINE</div>
+ <div class="status" id="systemStatus">● CORE ONLINE · KI PRÜFUNG</div>
 </header>
 
 <section class="hero">
@@ -230,17 +233,13 @@ textarea{resize:vertical;min-height:80px}
 <section id="home" class="panel active">
  <div class="grid">
   <div class="card">
-   <div class="sectionhead">
-    <h3>✦ Mission Control</h3>
-    <span>AUFGABEN</span>
-   </div>
+   <div class="sectionhead"><h3>✦ Mission Control</h3><span>AUFGABEN</span></div>
    <div id="taskList" class="tasklist"></div>
    <div class="addrow">
     <input id="taskInput" placeholder="Neue Aufgabe hinzufügen…">
     <button class="primary" onclick="addTask()">+</button>
    </div>
   </div>
-
   <div class="card">
    <h3>◉ NEXORA CORE</h3>
    <div class="corecircle">
@@ -250,7 +249,6 @@ textarea{resize:vertical;min-height:80px}
    <button class="secondary" onclick="showPanel('core')">CORE öffnen</button>
   </div>
  </div>
-
  <div class="sectionhead"><h3>Systemmodule</h3><span>ÜBERSICHT</span></div>
  <div class="modulegrid" id="homeModules"></div>
 </section>
@@ -259,17 +257,17 @@ textarea{resize:vertical;min-height:80px}
 <section id="assistant" class="panel">
  <div class="sectionhead">
   <h3>✧ NEXORA Assistant</h3>
-  <span>KI-INTERFACE</span>
+  <span id="chatStatus">KI-INTERFACE</span>
  </div>
  <div class="card">
   <div class="chatbox" id="chat">
-   <div class="bubble">Guten Tag. NEXORA CORE ist bereit. Ich kann dir helfen, Aufgaben und Informationen lokal zu organisieren. Eine echte KI-Verbindung ist noch nicht eingerichtet.</div>
+   <div class="bubble">Guten Tag. NEXORA CORE ist bereit. Die lokale KI-Verbindung wird geprüft.</div>
   </div>
   <div class="chatrow">
-   <input id="chatInput" class="chatinput" placeholder="Deine Nachricht an NEXORA…">
-   <button class="primary" onclick="sendChat()">➤</button>
+   <input id="chatInput" class="chatinput" placeholder="Deine Nachricht an NEXORA…" autocomplete="off">
+   <button class="primary" id="sendButton" onclick="sendChat()">➤</button>
   </div>
-  <p class="note">Derzeit ist noch kein KI-Modell angeschlossen. Nachrichten werden nicht an einen KI-Anbieter übertragen.</p>
+  <p class="note">KI-Engine: Llama 3.2 über deinen lokalen NEXORA-Server. Deine Chatnachrichten werden an den lokalen Ollama-Dienst auf diesem PC übertragen.</p>
  </div>
 </section>
 
@@ -283,7 +281,7 @@ textarea{resize:vertical;min-height:80px}
   <div class="settingrow"><div><b>Version</b><small id="coreVersion">–</small></div><span class="tag good">Geladen</span></div>
   <div class="settingrow"><div><b>Persönlichkeit</b><small>Ruhig · analytisch · professionell</small></div><span class="tag">JARVIS-Stil</span></div>
   <div class="settingrow"><div><b>Lokales Gedächtnis</b><small id="coreMemory">0 Einträge</small></div><span class="tag good">Lokal</span></div>
-  <div class="settingrow"><div><b>KI-Engine</b><small>Keine Verbindung eingerichtet</small></div><span class="tag warning">Geplant</span></div>
+  <div class="settingrow"><div><b>KI-Engine</b><small id="coreAIStatus">Verbindung wird geprüft</small></div><span class="tag warning" id="coreAITag">Prüfung</span></div>
   <p class="note">Die Statusanzeige beschreibt den lokalen Prototyp. Sie bedeutet nicht, dass externe Dienste oder Geräte verbunden sind.</p>
  </div>
 </section>
@@ -306,9 +304,7 @@ textarea{resize:vertical;min-height:80px}
 <!-- MODULES -->
 <section id="modules" class="panel">
  <div class="sectionhead"><h3>Alle NEXORA-Module</h3><span>PROJECT OMNISYSTEM</span></div>
- <div class="card">
-  <div class="modulegrid" id="allModules"></div>
- </div>
+ <div class="card"><div class="modulegrid" id="allModules"></div></div>
 </section>
 
 <!-- CONNECT -->
@@ -318,7 +314,7 @@ textarea{resize:vertical;min-height:80px}
   <div class="modulegrid">
    <div class="module"><b>📱 iPhone</b><small>Web-App verfügbar · keine Systemsteuerung verbunden</small></div>
    <div class="module"><b>⌚ Apple Watch</b><small>Integration noch nicht eingerichtet</small></div>
-   <div class="module"><b>💻 Windows PC</b><small>Web-App verfügbar · keine PC-Steuerung verbunden</small></div>
+   <div class="module"><b>💻 Windows PC</b><small>Lokaler KI-Server eingerichtet · weitere PC-Steuerung nicht verbunden</small></div>
    <div class="module"><b>🥽 Smart Glasses</b><small>Unterstützung abhängig vom Gerätemodell</small></div>
   </div>
   <p class="note">Es bestehen aktuell keine echten Kontoverbindungen. Spätere Integrationen verwenden offizielle Schnittstellen und deine Zustimmung.</p>
@@ -407,9 +403,50 @@ textarea{resize:vertical;min-height:80px}
 <script>
 "use strict";
 
-/* NEXORA CORE VERBINDUNG */
+/* NEXORA CORE */
 if (!window.NEXORA) {
  document.getElementById("systemStatus").textContent = "● CORE NICHT GELADEN";
+}
+
+/* LOKALE KI-VERBINDUNG */
+const NEXORA_AI_URL = "http://127.0.0.1:3001/api/chat";
+const NEXORA_HEALTH_URL = "http://127.0.0.1:3001/api/health";
+let nexoraThinking = false;
+let aiAvailable = false;
+
+async function checkAIStatus() {
+ const status = document.getElementById("systemStatus");
+ const chatStatus = document.getElementById("chatStatus");
+ const coreStatus = document.getElementById("coreAIStatus");
+ const coreTag = document.getElementById("coreAITag");
+
+ try {
+  const response = await fetch(NEXORA_HEALTH_URL, {
+   method: "GET",
+   cache: "no-store"
+  });
+
+  if (!response.ok) throw new Error("Server nicht erreichbar");
+
+  const result = await response.json();
+  aiAvailable = result.status === "online";
+
+  if (!aiAvailable) throw new Error("KI-Server offline");
+
+  status.textContent = "● LOCAL AI ONLINE";
+  chatStatus.textContent = "LLAMA 3.2 · VERBUNDEN";
+  coreStatus.textContent = "Lokaler NEXORA-Server erreichbar";
+  coreTag.textContent = "Verbunden";
+  coreTag.className = "tag good";
+
+ } catch (error) {
+  aiAvailable = false;
+  status.textContent = "● CORE ONLINE · KI OFFLINE";
+  chatStatus.textContent = "LOKALE KI NICHT ERREICHBAR";
+  coreStatus.textContent = "Windows-Server nicht erreichbar";
+  coreTag.textContent = "Offline";
+  coreTag.className = "tag warning";
+ }
 }
 
 /* AUFGABEN */
@@ -463,7 +500,6 @@ function addTask() {
  tasks.unshift({id:Date.now(),text:value,done:false});
  input.value = "";
  saveTasks();
- if (window.NEXORA) NEXORA.getStatus();
 }
 
 function toggleTask(id) {
@@ -629,27 +665,72 @@ function changePermission(key, enabled) {
  toast("Interne Freigabe aktualisiert.");
 }
 
-/* CHAT DEMO */
-function sendChat() {
+/* ECHTER NEXORA KI-CHAT */
+async function sendChat() {
  const input = document.getElementById("chatInput");
- const value = input.value.trim();
- if (!value) return;
-
  const chat = document.getElementById("chat");
+ const button = document.getElementById("sendButton");
+ const value = input.value.trim();
+
+ if (!value || nexoraThinking) return;
 
  const userBubble = document.createElement("div");
  userBubble.className = "bubble user";
  userBubble.textContent = value;
  chat.appendChild(userBubble);
 
+ input.value = "";
+ nexoraThinking = true;
+ button.disabled = true;
+
  const reply = document.createElement("div");
  reply.className = "bubble";
- reply.textContent =
-  "Ich habe deine Nachricht lokal im Prototyp erhalten. Meine echte KI-Engine ist noch nicht verbunden. Ich kann deine Nachricht noch nicht intelligent recherchieren oder beantworten.";
+ reply.textContent = "NEXORA THINKING...";
  chat.appendChild(reply);
-
- input.value = "";
  chat.scrollTop = chat.scrollHeight;
+
+ if (window.NEXORA) NEXORA.setState("THINKING");
+
+ try {
+  const response = await fetch(NEXORA_AI_URL, {
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message:value})
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+   throw new Error(result.error || "Serverfehler " + response.status);
+  }
+
+  reply.textContent = result.reply || "Keine Antwort erhalten.";
+  aiAvailable = true;
+
+  if (window.NEXORA) NEXORA.setState("RESPONDING");
+
+ } catch (error) {
+  reply.className = "bubble error";
+  reply.textContent =
+   "NEXORA konnte die lokale KI nicht erreichen.\n\n" +
+   "Bitte prüfe, ob Ollama und der NEXORA-Server auf deinem Windows-PC laufen.\n\n" +
+   "Technische Meldung: " + error.message;
+
+  aiAvailable = false;
+
+  if (window.NEXORA) NEXORA.setState("STANDBY");
+ } finally {
+  nexoraThinking = false;
+  button.disabled = false;
+  chat.scrollTop = chat.scrollHeight;
+
+  setTimeout(() => {
+   if (window.NEXORA) NEXORA.setState("STANDBY");
+   renderCore();
+  },1200);
+
+  checkAIStatus();
+ }
 }
 
 /* NAVIGATION */
@@ -688,7 +769,7 @@ function resetData() {
  toast("Lokale Daten zurückgesetzt.");
 }
 
-/* HILFE */
+/* TOAST */
 function toast(message) {
  const element = document.getElementById("toast");
  element.textContent = message;
@@ -720,6 +801,7 @@ if (window.NEXORA) {
 }
 
 renderTasks();
+checkAIStatus();
 
 /* OFFLINE SUPPORT */
 if ("serviceWorker" in navigator &&

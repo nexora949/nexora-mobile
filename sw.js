@@ -1,5 +1,5 @@
 
-const CACHE = "nexora-mobile-v3";
+const CACHE = "nexora-mobile-v4";
 
 const FILES = [
   "./",
